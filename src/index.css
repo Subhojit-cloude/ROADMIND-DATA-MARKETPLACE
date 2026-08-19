@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00d1ff;
+  --color-primary-dim: #4cd6ff;
+  --color-primary-dark: #00677f;
+  
+  --color-secondary: #1a1b26;
+  --color-secondary-light: #c6c5d4;
+  --color-secondary-container: #484855;
+  
+  --color-accent: #ffb800;
+  --color-accent-light: #ffd690;
+  
+  --color-background: #0a0b10;
+  
+  --color-surface: #121318;
+  --color-surface-bright: #38393f;
+  --color-surface-container: #1e1f25;
+  --color-surface-low: #1a1b21;
+  --color-surface-lowest: #0d0e13;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Geist', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@utility glass-panel {
+  background-color: rgba(18, 19, 24, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility glass-panel-hover {
+  &:hover {
+    background-color: rgba(18, 19, 24, 0.8);
+    border-color: rgba(0, 209, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 209, 255, 0.1);
+  }
+}
+
+@utility glass-card {
+  background-color: rgba(30, 31, 37, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+@utility hud-border {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--color-primary);
+    border-left: 2px solid var(--color-primary);
+    border-top-left-radius: 2px;
+    opacity: 0.5;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--color-primary);
+    border-right: 2px solid var(--color-primary);
+    border-bottom-right-radius: 2px;
+    opacity: 0.5;
+  }
+}
+
+@utility glow-text-primary {
+  text-shadow: 0 0 10px rgba(0, 209, 255, 0.4);
+}
+
+@utility glow-text-accent {
+  text-shadow: 0 0 10px rgba(255, 184, 0, 0.4);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: #e3e1e9;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 209, 255, 0.05) 0px, transparent 50%),
+      radial-gradient(at 50% 0%, rgba(26, 27, 38, 0.5) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(255, 184, 0, 0.02) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom Scrollbar for HUD feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  transition: background-color 0.2s;
+  
+  &:hover {
+    background: rgba(0, 209, 255, 0.4);
+  }
+}
